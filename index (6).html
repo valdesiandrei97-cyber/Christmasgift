@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Gift Instructions 🎄</title>
+<meta name="claude:search" content="Christmas gift instruction manual page with falling snow. Three flip cards (lighter, blanket, slippers) reveal funny messages, then a flashy overthinking warning and a sci-fi calibration animation with rotating rings and a progress bar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg1:#0b1d12;--bg2:#1a0d10;--red:#d62839;--gold:#f4c95d;--green:#1f7a4d;--ink:#fff8ee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:"Trebuchet MS",system-ui,sans-serif;color:var(--ink)}
+body{background:radial-gradient(ellipse at top,var(--bg1),#050a07 60%,var(--bg2));min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+main{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:28px 16px 60px;text-align:center}
+h1{font-size:clamp(1.6rem,5vw,2.6rem);margin:8px 0 4px;color:var(--gold);text-shadow:0 0 18px rgba(244,201,93,.5);letter-spacing:.05em}
+.sub{opacity:.85;margin:0 0 6px}
+.lights{display:flex;justify-content:center;gap:14px;margin:10px 0 24px}
+.lights i{width:12px;height:12px;border-radius:50%;animation:blink 1.6s infinite}
+.lights i:nth-child(4n+1){background:var(--red);box-shadow:0 0 10px var(--red)}
+.lights i:nth-child(4n+2){background:var(--gold);box-shadow:0 0 10px var(--gold);animation-delay:.4s}
+.lights i:nth-child(4n+3){background:#4cd38b;box-shadow:0 0 10px #4cd38b;animation-delay:.8s}
+.lights i:nth-child(4n){background:#6ab7ff;box-shadow:0 0 10px #6ab7ff;animation-delay:1.2s}
+@keyframes blink{50%{opacity:.25}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin-top:10px}
+.card{perspective:1000px;height:300px;cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit}
+.inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;border:2px solid var(--gold);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.front{background:repeating-linear-gradient(45deg,#8e1b2a,#8e1b2a 14px,#a62233 14px,#a62233 28px)}
+.front .ico{font-size:4.2rem;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.front .lbl{margin-top:10px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.front .tap{margin-top:6px;font-size:.8rem;opacity:.8}
+.back{background:linear-gradient(160deg,#143d28,#0c2418);transform:rotateY(180deg)}
+.back .ico{font-size:2.2rem}
+.back h3{margin:6px 0 10px;color:var(--gold);letter-spacing:.08em}
+.back p{margin:0;font-size:1.15rem;line-height:1.45}
+.card:hover .inner{filter:brightness(1.08)}
+.prog{margin-top:26px;opacity:.8;font-size:.95rem}
+/* warning */
+#warn{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.82)}
+#warn.show{display:flex}
+.wbox{max-width:560px;width:100%;background:#16060a;border:4px solid var(--red);border-radius:14px;padding:26px 22px;animation:shake .5s infinite,glow 1s infinite alternate;text-align:left}
+.wtag{display:inline-block;background:var(--red);color:#fff;font-weight:bold;padding:4px 10px;letter-spacing:.15em;animation:flash .6s infinite}
+.wbox h2{margin:14px 0 10px;color:var(--gold);font-size:1.4rem;text-transform:uppercase}
+.wbox p{line-height:1.55;margin:8px 0}
+.relax{font-weight:bold;font-size:1.25rem;color:#4cd38b;margin-top:16px!important}
+.stop{font-size:1.5rem;font-weight:900;color:#fff;background:var(--red);padding:10px;text-align:center;margin-top:16px;animation:flash .5s infinite;display:none}
+@keyframes flash{50%{opacity:.3}}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-3px)}}
+@keyframes glow{from{box-shadow:0 0 12px var(--red)}to{box-shadow:0 0 42px var(--red),0 0 80px rgba(214,40,57,.4)}}
+/* calibration */
+#cal{position:fixed;inset:0;z-index:100;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;font-family:"Courier New",monospace;color:#5dffb0;padding:16px}
+#cal.show{display:flex}
+#ctitle{font-size:clamp(.95rem,3.6vw,1.3rem);letter-spacing:.12em;min-height:1.6em;text-align:center}
+.rig{position:relative;width:min(70vw,300px);height:min(70vw,300px);margin:26px 0}
+.ring{position:absolute;border-radius:50%;border:2px solid #5dffb0;box-shadow:0 0 14px rgba(93,255,176,.5),inset 0 0 14px rgba(93,255,176,.25)}
+.r1{inset:0;border-style:dashed;animation:spin 6s linear infinite}
+.r2{inset:12%;border-color:#f4c95d;border-style:dotted;border-width:3px;animation:spin 4s linear infinite reverse}
+.r3{inset:26%;border-top-color:transparent;border-bottom-color:transparent;animation:spin 2.5s linear infinite}
+.core{position:absolute;inset:42%;border-radius:50%;background:#5dffb0;box-shadow:0 0 30px #5dffb0;animation:pulse 1.2s ease-in-out infinite}
+.tick{position:absolute;left:50%;top:50%;width:0;height:0}
+.tick span{position:absolute;left:-1px;top:-166px;width:3px;height:14px;background:#f4c95d;box-shadow:0 0 8px #f4c95d}
+.sweep{position:absolute;inset:-6%;border-radius:50%;background:conic-gradient(from 0deg,rgba(93,255,176,.35),transparent 25%);animation:spin 2s linear infinite}
+.orb{position:absolute;inset:-10%;animation:spin 3.3s linear infinite}
+.orb b{position:absolute;left:50%;top:0;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#ff5d73;box-shadow:0 0 12px #ff5d73}
+.orb.o2{animation-duration:5s;animation-direction:reverse}.orb.o2 b{background:#6ab7ff;box-shadow:0 0 12px #6ab7ff;top:auto;bottom:0}
+.cross{position:absolute;background:rgba(93,255,176,.4)}
+.cross.h{left:-14%;right:-14%;top:50%;height:1px}.cross.v{top:-14%;bottom:-14%;left:50%;width:1px}
+.reads{display:flex;gap:14px;font-size:.8rem;opacity:.85;flex-wrap:wrap;justify-content:center}
+.bar{width:min(86vw,420px);height:16px;border:2px solid #5dffb0;margin-top:14px;padding:2px}
+.fill{height:100%;width:0;background:repeating-linear-gradient(90deg,#5dffb0 0 8px,#2bbf7c 8px 12px);transition:width .3s}
+#cmsg{margin-top:12px;min-height:1.5em;text-align:center;font-size:.95rem;color:#f4c95d}
+#final{display:none;text-align:center;line-height:1.7}
+#final .big{font-size:clamp(1.3rem,5vw,2rem);color:#5dffb0;text-shadow:0 0 16px #5dffb0;margin-bottom:12px}
+#final .hrt{font-size:2.4rem;margin-top:14px;animation:pulse 1.2s infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.18);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.wbox{animation:none}}
+.garland{position:fixed;top:0;left:0;right:0;z-index:3;text-align:center;font-size:1.5rem;white-space:nowrap;overflow:hidden;padding:6px 0;padding-top:calc(6px + env(safe-area-inset-top,0px));background:linear-gradient(#0b1d12,transparent);letter-spacing:.5em;animation:tw 3s infinite}
+@keyframes tw{50%{opacity:.7}}
+main{padding-top:64px}
+#intro{min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#intro .tree{font-size:3.2rem}
+#intro .t1{font-size:clamp(1rem,3.8vw,1.45rem);font-weight:bold;line-height:1.55;max-width:660px;text-shadow:0 0 12px rgba(214,40,57,.7)}
+#intro .t2{font-size:1.3rem;color:var(--gold);letter-spacing:.1em}
+#startBtn{font:inherit;font-weight:900;letter-spacing:.2em;font-size:1.3rem;padding:14px 38px;border-radius:40px;border:3px solid var(--gold);background:var(--red);color:#fff;cursor:pointer;box-shadow:0 0 24px rgba(214,40,57,.7);animation:pulse 1.6s infinite}
+#startBtn:hover{background:#ef3a4c}
+.xmas{font-size:clamp(1.6rem,7vw,2.8rem);font-weight:900;margin-top:18px;color:var(--gold);text-shadow:0 0 22px var(--red);animation:pulse 1.4s infinite}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="garland">🎄⭐🔔🎁❄️🎄⭐🔔🎁❄️🎄⭐🔔🎁❄️🎄⭐🔔🎁❄️</div>
+<main>
+  <div id="intro">
+    <div class="tree">🎄</div>
+    <div class="t1">IN PRIMUL RAND, VREAU SA STII CA TE URASC ASA PUTIN PENTRU CA ASTA ERA CADOUL PE CARE VOIAM SA TI-L FAC UNDE AR FI FOST INCLUSA SI POZA PE CARE DEJA TI-AM DAT-O.</div>
+    <div class="t2">In fine...</div>
+    <button id="startBtn">INCEPE</button>
+  </div>
+  <div id="game" style="display:none">
+  <h1>🎄 INSTRUCȚIUNI DE UTILIZARE 🎄</h1>
+  <p class="sub">Cadoul tău de Crăciun vine cu 3 componente. Atinge fiecare card.</p>
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="grid">
+    <button class="card" data-k="0"><div class="inner">
+      <div class="face front"><div class="ico">🔥</div><div class="lbl">Lighting</div><div class="tap">atinge pentru a deschide</div></div>
+      <div class="face back"><div class="ico">🕯️</div><h3>LIGHTING</h3><p>Hint: candle light</p></div>
+    </div></button>
+    <button class="card" data-k="1"><div class="inner">
+      <div class="face front"><div class="ico">🧣</div><div class="lbl">Pătura</div><div class="tap">atinge pentru a deschide</div></div>
+      <div class="face back"><div class="ico">🛋️</div><h3>PĂTURA</h3><p>Asta e pentru când îți mai este frig</p></div>
+    </div></button>
+    <button class="card" data-k="2"><div class="inner">
+      <div class="face front"><div class="ico">🧦</div><div class="lbl">Papucii</div><div class="tap">atinge pentru a deschide</div></div>
+      <div class="face back"><div class="ico">🥿</div><h3>PAPUCII</h3><p>Probabil am greșit nr, dar măcar nu mai sunt 43 :))))</p></div>
+    </div></button>
+  </div>
+  <div class="prog" id="prog">0 / 3 deschise</div>
+  </div>
+</main>
+
+<div id="warn"><div class="wbox">
+  <span class="wtag">⚠ WARNING</span>
+  <h2>Daiana's overthinking mode activated</h2>
+  <p>„Aoleu, mi-a făcut cadou ceva pentru sleepover. Aoleu, asta vrea să dorm la el?”</p>
+  <p class="relax">Relax. It's just a gift. Enjoy it 🎁</p>
+  <div class="stop" id="stop">NO. STOP. CHILL. JUST ENJOY THE GIFT.</div>
+</div></div>
+
+<div id="cal">
+  <div id="ctitle"></div>
+  <div class="rig" id="rig" style="visibility:hidden">
+    <div class="sweep"></div>
+    <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+    <div class="cross h"></div><div class="cross v"></div>
+    <div class="orb"><b></b></div><div class="orb o2"><b></b></div>
+    <div class="core"></div>
+  </div>
+  <div class="reads" id="reads" style="visibility:hidden"><span>X: <b id="rx">0.00</b></span><span>Y: <b id="ry">0.00</b></span><span>SYNC: <b id="rs">0</b>%</span></div>
+  <div class="bar" id="bar" style="visibility:hidden"><div class="fill" id="fill"></div></div>
+  <div id="cmsg"></div>
+  <div id="final">
+    <div class="big">CALIBRATION COMPLETE.</div>
+    <div>We'll figure it out as we go.</div>
+    <div>Some things are better calibrated in person.</div>
+    <div class="xmas">🎄 CRĂCIUN FERICIT! 🎄</div>
+  </div>
+</div>
+
+<script>
+// Snow
+(function(){
+  var c=document.getElementById('snow'),x=c.getContext('2d'),W,H,fl=[];
+  function rs(){W=c.width=innerWidth;H=c.height=innerHeight}
+  rs();addEventListener('resize',rs);
+  for(var i=0;i<230;i++)fl.push({x:Math.random()*2000,y:Math.random()*1200,r:Math.random()*3+1,s:Math.random()*1+.4,d:Math.random()*Math.PI*2});
+  function f(){
+    x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';x.beginPath();
+    fl.forEach(function(p){
+      p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.5;
+      if(p.y>H){p.y=-5;p.x=Math.random()*W}
+      if(p.x>W)p.x=0;if(p.x<0)p.x=W;
+      x.moveTo(p.x,p.y);x.arc(p.x,p.y,p.r,0,7);
+    });
+    x.fill();requestAnimationFrame(f);
+  }
+  f();
+})();
+
+document.getElementById('startBtn').addEventListener('click',function(){
+  document.getElementById('intro').style.display='none';
+  document.getElementById('game').style.display='block';
+  scrollTo(0,0);
+});
+// Cards
+var opened=0,cards=document.querySelectorAll('.card');
+cards.forEach(function(cd){
+  cd.addEventListener('click',function(){
+    if(cd.classList.contains('flipped'))return;
+    cd.classList.add('flipped');opened++;
+    document.getElementById('prog').textContent=opened+' / 3 deschise';
+    if(opened===3)setTimeout(showWarn,1800);
+  });
+});
+
+function showWarn(){
+  document.getElementById('warn').classList.add('show');
+  setTimeout(function(){document.getElementById('stop').style.display='block'},3200);
+  setTimeout(function(){
+    document.getElementById('warn').classList.remove('show');
+    startCal();
+  },6800);
+}
+
+// Calibration
+function $(i){return document.getElementById(i)}
+function type(el,t,cb){
+  var i=0;el.textContent='';
+  (function n(){el.textContent=t.slice(0,++i);if(i<t.length)setTimeout(n,55);else if(cb)setTimeout(cb,500)})();
+}
+function startCal(){
+  $('cal').classList.add('show');
+  type($('ctitle'),'INITIATING CALIBRATION PROTOCOL...',function(){
+    ['rig','reads','bar'].forEach(function(id){$(id).style.visibility='visible'});
+    runBar();
+  });
+}
+function runBar(){
+  var msgs=[
+    [0,'Scanning vibes...'],
+    [15,'Calibrating awkwardness levels...'],
+    [30,'Adjusting sarcasm sensitivity...'],
+    [45,'Syncing sleepover expectations... (just kidding)'],
+    [60,'Reducing overthinking to safe levels...'],
+    [75,'Measuring compatibility...'],
+    [90,'Almost there. Do not panic.']
+  ],p=0;
+  var t=setInterval(function(){
+    p+=1;$('fill').style.width=p+'%';$('rs').textContent=p;
+    $('rx').textContent=(Math.sin(p/5)*9.99).toFixed(2);
+    $('ry').textContent=(Math.cos(p/4)*9.99).toFixed(2);
+    msgs.forEach(function(m){if(m[0]===p)$('cmsg').textContent=m[1]});
+    if(p>=100){clearInterval(t);setTimeout(finish,600)}
+  },80);
+}
+function finish(){
+  ['rig','reads','bar'].forEach(function(id){$(id).style.display='none'});
+  $('cmsg').style.display='none';$('ctitle').style.display='none';
+  $('final').style.display='block';$('snow').style.zIndex=200;
+}
+</script>
+</body>
+</html>

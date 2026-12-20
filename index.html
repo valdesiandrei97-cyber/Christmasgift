@@ -180,7 +180,7 @@ cards.forEach(function(cd){
     if(cd.classList.contains('flipped'))return;
     cd.classList.add('flipped');opened++;
     document.getElementById('prog').textContent=opened+' / 3 deschise';
-    if(opened===3)setTimeout(showWarn,1800);
+    if(opened===3)setTimeout(showWarn,3800);
   });
 });
 
